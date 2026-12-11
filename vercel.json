@@ -3,23 +3,12 @@
   "services": {
     "backend": {
       "root": "backend",
-      "framework": "nestjs"
+      "framework": "nestjs",
+      "path": "/api"
     },
     "frontend": {
       "root": "frontend",
       "framework": "nextjs"
     }
-  },
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/:match*",
-      "service": "backend"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/:match*",
-      "service": "frontend"
-    }
-  ]
+  }
 }
