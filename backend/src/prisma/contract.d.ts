@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'71dda5e4d51c0ef3a4831a47e04989acc6c87ed1272d3adf3c05420aa546a3a7'>;
+  StorageHashBase<'314930831bb719bbba6a80f810473c8d4b00987bef2c70365943b59214258124'>;
 export type ExecutionHash =
   ExecutionHashBase<'d504b82cd97876e048b46c90820a7a39a7d5560d0e0d674366eaacffab06516a'>;
 export type ProfileHash =
@@ -309,7 +309,8 @@ export namespace Models {
     description: FieldOutputTypes['public']['Products']['description'];
     id: FieldOutputTypes['public']['Products']['id'];
     image: FieldOutputTypes['public']['Products']['image'];
-    title: FieldOutputTypes['public']['Products']['title'];
+    name: FieldOutputTypes['public']['Products']['name'];
+    price: FieldOutputTypes['public']['Products']['price'];
     updatedAt: FieldOutputTypes['public']['Products']['updatedAt'];
     readonly [RelationKeys]?: never;
   };
@@ -352,7 +353,7 @@ type ContractBase = Omit<
                 readonly description: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
+                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly id: {
@@ -368,12 +369,18 @@ type ContractBase = Omit<
                 readonly image: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
                   readonly nullable: false;
                   readonly many: false;
                 };
-                readonly title: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
+                readonly price: {
+                  readonly dataType: 'pg/float8';
+                  readonly codecId: 'pg/float8@1';
                   readonly nullable: false;
                   readonly many: false;
                 };
@@ -386,7 +393,7 @@ type ContractBase = Omit<
                 };
               };
               primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [];
+              uniques: readonly [{ readonly columns: readonly ['name'] }];
               indexes: readonly [];
               foreignKeys: readonly [];
             };
@@ -418,7 +425,7 @@ type ContractBase = Omit<
                 };
               };
               readonly description: {
-                readonly nullable: false;
+                readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly id: {
@@ -426,12 +433,16 @@ type ContractBase = Omit<
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
               readonly image: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly name: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly title: {
+              readonly price: {
                 readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
               };
               readonly updatedAt: {
                 readonly nullable: false;
@@ -451,7 +462,8 @@ type ContractBase = Omit<
                 readonly description: { readonly column: 'description' };
                 readonly id: { readonly column: 'id' };
                 readonly image: { readonly column: 'image' };
-                readonly title: { readonly column: 'title' };
+                readonly name: { readonly column: 'name' };
+                readonly price: { readonly column: 'price' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
               };
             };

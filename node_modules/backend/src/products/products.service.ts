@@ -1,0 +1,71 @@
+import {
+  Injectable,
+  NotFoundException,
+  ConflictException,
+  InternalServerErrorException,
+} from '@nestjs/common';
+import { CreateProductDto } from './dto/create-product.dto.js';
+import { UpdateProductDto } from './dto/update-product.dto.js';
+import { db } from '../prisma/db.js';
+
+@Injectable()
+export class ProductsService {
+  constructor() {}
+
+  async create(createProductDto: CreateProductDto) {
+    try {
+      const created = await db.orm.public.Products.create({
+        name: createProductDto.name,
+        description: createProductDto.description ?? '',
+        price: createProductDto.price,
+        image: createProductDto.image ?? '',
+      });
+      return created;
+    } catch (error) {
+      if (
+        error &&
+        typeof error === 'object' &&
+        'code' in error &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException('Product with this name already exists');
+      }
+      throw new InternalServerErrorException('Failed to create product');
+    }
+  }
+
+  async findAll() {
+    try {
+      const data = await db.orm.public.Products.all();
+      return data;
+    } catch (error) {
+      throw new InternalServerErrorException('Failed to fetch products');
+    }
+  }
+
+  async findOne(id: number) {
+    try {
+      const data = await db.orm.public.Products.where((u) =>
+        u.id.eq(id),
+      ).first();
+      return data;
+    } catch (error) {
+      throw new InternalServerErrorException('Failed to fetch products');
+    }
+  }
+
+  async update(id: number, updateProductDto: UpdateProductDto) {
+    return `This action updates a #${id} product`;
+  }
+
+  async remove(id: number) {
+    try {
+      const data = await db.orm.public.Products.where((u) =>
+        u.id.eq(id),
+      ).delete();
+      return data;
+    } catch (error) {
+      throw new InternalServerErrorException('Failed to fetch products');
+    }
+  }
+}
