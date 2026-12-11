@@ -55,7 +55,35 @@ export class ProductsService {
   }
 
   async update(id: number, updateProductDto: UpdateProductDto) {
-    return `This action updates a #${id} product`;
+    const productFound = await db.orm.public.Products.where((u) =>
+      u.id.eq(id),
+    ).first();
+
+    if (!productFound) {
+      throw new NotFoundException(`Product with id ${id} not found`);
+    }
+
+    try {
+      const productUpdated = await db.orm.public.Products.where({
+        id: id,
+      }).update({
+        name: updateProductDto.name,
+        description: updateProductDto.description,
+        price: updateProductDto.price,
+        image: updateProductDto.image,
+      });
+      return productUpdated;
+    } catch (error) {
+      if (
+        error &&
+        typeof error === 'object' &&
+        'code' in error &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException('Product with this name already exists');
+      }
+      throw new InternalServerErrorException('Failed to create product');
+    }
   }
 
   async remove(id: number) {
